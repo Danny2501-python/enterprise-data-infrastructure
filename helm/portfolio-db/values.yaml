@@ -1,0 +1,4 @@
+image: postgres:16
+storage: 1Gi
+existingSecret: portfolio-db-auth
+storageClassName: ""
