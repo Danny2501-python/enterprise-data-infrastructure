@@ -15,6 +15,12 @@
 
 </div>
 
+## Portfolio Edition / Kubernetes sandbox
+
+The independent [PostgreSQL Helm chart](helm/portfolio-db/) adds a single-node StatefulSet, persistent volume, headless Service and a reference to a pre-existing Kubernetes Secret. It does not expose an ingress or embed credentials.
+
+**Status:** chart source reviewed; Helm lint and live Kubernetes deployment not verified. Docker initialization remains separate.
+
 ## 01 / Platform overview
 
 A reproducible database foundation for an independent synthetic lending analytics lab. The PostgreSQL deployment is a standalone infrastructure exercise; the companion serving pipeline runs locally on SQLite or DuckDB.
@@ -67,7 +73,8 @@ Schema initialization runs on first startup. The view is empty until you load yo
 - [ ] Confirm Docker smoke test result
 - [ ] Integrate PostgreSQL with serving pipeline
 - [ ] Lakehouse: MinIO, Iceberg, Trino
-- [ ] Kubernetes, Helm and monitoring
+- [x] Kubernetes Helm sandbox chart defined
+- [ ] Verify Helm/Kubernetes deployment and add monitoring
 
 ---
 
