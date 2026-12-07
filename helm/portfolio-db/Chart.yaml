@@ -1,0 +1,6 @@
+apiVersion: v2
+name: portfolio-db
+description: Independent PostgreSQL sandbox for synthetic data
+version: 0.1.0
+appVersion: "16"
+type: application
