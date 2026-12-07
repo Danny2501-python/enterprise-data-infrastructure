@@ -1,0 +1,16 @@
+name: Infrastructure smoke test
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  postgres:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start database
+        run: POSTGRES_PASSWORD="$(openssl rand -hex 24)" docker compose up -d --wait
+      - name: Check schema
+        run: POSTGRES_PASSWORD=unused docker compose exec -T postgres psql -U portfolio -d portfolio -v ON_ERROR_STOP=1 -c 'SELECT * FROM analytics.segment_exposure;'
+      - name: Clean up
+        if: always()
+        run: POSTGRES_PASSWORD=unused docker compose down -v
